@@ -95,7 +95,7 @@ configurations {
 }
 
 dependencies {
-    implementation "curse.maven:jei-238222:7270455"
+    implementation "curse.maven:jei-238222:7391682"
     implementation "curse.maven:jade-324717:8591319"
 }
 
