@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "mob_jar:mob_jar"
+    },
+    "B": {
+      "tag": "minecraft:wool"
+    },
+    "C": {
+      "item": "minecraft:golden_apple"
+    },
+    "D": {
+      "item": "minecraft:golden_carrot"
+    },
+    "E": {
+      "tag": "c:crops/wheat"
+    }
+  },
+  "pattern": [
+    "EEE",
+    "CAD",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob_jar:mob_growth_jar"
+  }
+}

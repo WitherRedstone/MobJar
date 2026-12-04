@@ -1,0 +1,14 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:popped_chorus_fruit"
+      }
+    }
+  ],
+  "input": "minecraft:enderman",
+  "result": "minecraft:shulker",
+  "time": 180
+}

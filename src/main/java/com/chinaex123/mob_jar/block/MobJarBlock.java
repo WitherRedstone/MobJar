@@ -157,6 +157,11 @@ public class MobJarBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
         }
     }
 
+    private static boolean isFluidContainer(ItemStack stack) {
+        return stack.getItem() instanceof BucketItem
+                || stack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.ITEM) != null;
+    }
+
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
@@ -166,15 +171,16 @@ public class MobJarBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
         MobJarBlockEntity.tick(level, pos, state, jar);
 
         StoredMob mob = jar.getStoredMob();
-        MobJarBehavior behavior = MobJarBehaviors.get(mob);
-        if (stack.getItem() instanceof BucketItem && behavior.handlesBucketUse(stack)) {
-            ItemInteractionResult result = behavior.onUseItem(context(level, pos, jar, mob), stack, player, hand);
+        MobJarContext behaviorContext = context(level, pos, jar, mob);
+        MobJarBehavior behavior = MobJarBehaviors.get(behaviorContext);
+        if (isFluidContainer(stack) && behavior.handlesBucketUse(stack)) {
+            ItemInteractionResult result = behavior.onUseItem(behaviorContext, stack, player, hand);
             if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
                 return result;
             }
         }
 
-        if (stack.getItem() instanceof BucketItem) {
+        if (isFluidContainer(stack)) {
             if (FluidUtil.interactWithFluidHandler(player, hand, jar.getFluidHandler())) {
                 if (!level.isClientSide && jar.getFluid().isEmpty() && state.getValue(WATERLOGGED)) {
                     level.setBlock(pos, state.setValue(WATERLOGGED, false), Block.UPDATE_ALL);
@@ -188,7 +194,7 @@ public class MobJarBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        return behavior.onUseItem(context(level, pos, jar, mob), stack, player, hand);
+        return behavior.onUseItem(behaviorContext, stack, player, hand);
     }
 
     @Override
@@ -204,7 +210,8 @@ public class MobJarBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
             return InteractionResult.PASS;
         }
 
-        return MobJarBehaviors.get(mob).onUseWithoutItem(context(level, pos, jar, mob), player);
+        MobJarContext context = context(level, pos, jar, mob);
+        return MobJarBehaviors.get(context).onUseWithoutItem(context, player);
     }
 
     @Override
@@ -271,7 +278,7 @@ public class MobJarBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
     private static void addExtraDrops(List<ItemStack> drops, Level level, BlockPos pos,
             MobJarBlockEntity jar) {
         MobJarContext context = context(level, pos, jar, jar.getStoredMob());
-        for (ItemStack stack : MobJarBehaviors.get(context.mob()).getExtraDrops(context)) {
+        for (ItemStack stack : MobJarBehaviors.get(context).getExtraDrops(context)) {
             if (!stack.isEmpty()) {
                 drops.add(stack.copy());
             }

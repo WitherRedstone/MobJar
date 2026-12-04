@@ -1,0 +1,19 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:prismarine_crystals"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:prismarine_shard"
+      }
+    }
+  ],
+  "input": "minecraft:zombie",
+  "result": "minecraft:drowned",
+  "time": 180
+}

@@ -1,6 +1,7 @@
 package com.chinaex123.mob_jar.compat.jei;
 
 import com.chinaex123.mob_jar.MobJar;
+import com.chinaex123.mob_jar.crafting.recipe.MobConversionRecipes;
 import com.chinaex123.mob_jar.data.mob_data.MobVariant;
 import com.chinaex123.mob_jar.data.mob_data.StoredMob;
 import com.chinaex123.mob_jar.init.MJItems;
@@ -9,6 +10,8 @@ import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
@@ -51,6 +54,19 @@ public final class MobJarJeiPlugin implements IModPlugin {
     public void registerItemSubtypes(ISubtypeRegistration registration) {
         registration.registerSubtypeInterpreter(MJItems.MOB_JAR.get(), JAR_SUBTYPE);
         registration.registerSubtypeInterpreter(MJItems.MOB_GROWTH_JAR.get(), JAR_SUBTYPE);
+        registration.registerSubtypeInterpreter(MJItems.MOB_CONVERSION_JAR.get(), JAR_SUBTYPE);
+    }
+
+    @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        registration.addRecipeCategories(
+                new MobConversionRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
+    }
+
+    @Override
+    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(new ItemStack(MJItems.MOB_CONVERSION_JAR.get()),
+                MobConversionRecipeCategory.TYPE);
     }
 
     @Override
@@ -59,6 +75,13 @@ public final class MobJarJeiPlugin implements IModPlugin {
                 Component.translatable("jei.mob_jar.mob_jar"));
         registration.addItemStackInfo(new ItemStack(MJItems.MOB_GROWTH_JAR.get()),
                 Component.translatable("jei.mob_jar.mob_growth_jar"));
+        registration.addItemStackInfo(new ItemStack(MJItems.MOB_CONVERSION_JAR.get()),
+                Component.translatable("jei.mob_jar.mob_conversion_jar"));
+
+        Level level = Minecraft.getInstance().level;
+        if (level != null) {
+            registration.addRecipes(MobConversionRecipeCategory.TYPE, MobConversionRecipes.all(level));
+        }
 
         Set<ResourceLocation> seen = new HashSet<>();
         for (TypeEntry entry : candidateTypes()) {

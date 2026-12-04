@@ -4,6 +4,7 @@ import com.chinaex123.mob_jar.common.entity.ThrownCreeperJar;
 import com.chinaex123.mob_jar.common.entity.ThrownTnt;
 import com.chinaex123.mob_jar.common.trading.VillagerTrading;
 import com.chinaex123.mob_jar.config.MJServerConfig;
+import com.chinaex123.mob_jar.data.mob_data.MobConversionData;
 import com.chinaex123.mob_jar.data.mob_data.MobData;
 import com.chinaex123.mob_jar.data.mob_data.StoredMob;
 import com.chinaex123.mob_jar.init.MJDataComponents;
@@ -248,6 +249,9 @@ public class MobJarItem extends BlockItem {
             return false;
         }
         if (target instanceof PrimedTnt tnt) {
+            if (jarItem instanceof MobConversionJarItem) {
+                return false;
+            }
             return jarItem.captureTnt(player, tnt, stack, hand);
         }
         if (!(target instanceof LivingEntity living) || living instanceof Player
@@ -407,6 +411,13 @@ public class MobJarItem extends BlockItem {
                     player.displayClientMessage(Component.translatable(key), true);
                 }
                 return InteractionResult.FAIL;
+            }
+            if (this instanceof MobConversionJarItem) {
+                for (ItemStack input : MobConversionData.inputs(mob, serverLevel.registryAccess())) {
+                    if (!input.isEmpty()) {
+                        Block.popResource(serverLevel, spawnPos, input.copy());
+                    }
+                }
             }
             if (player != null) {
                 player.setItemInHand(context.getHand(), withFluid(new ItemStack(this), getFluid(stack)));

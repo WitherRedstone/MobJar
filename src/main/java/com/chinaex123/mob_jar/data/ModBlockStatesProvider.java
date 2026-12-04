@@ -19,6 +19,8 @@ public class ModBlockStatesProvider extends BlockStateProvider {
         waterloggedJar(MJBlocks.MOB_JAR.get(), new ModelFile.UncheckedModelFile(modLoc("block/mob_jar")));
         waterloggedJar(MJBlocks.MOB_GROWTH_JAR.get(),
                 new ModelFile.UncheckedModelFile(modLoc("block/mob_growth_jar")));
+        waterloggedJar(MJBlocks.MOB_CONVERSION_JAR.get(),
+                new ModelFile.UncheckedModelFile(modLoc("block/mob_conversion_jar")));
     }
 
     private void waterloggedJar(Block block, ModelFile model) {

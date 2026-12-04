@@ -1,0 +1,15 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "count": 8,
+      "ingredient": {
+        "item": "minecraft:gold_block"
+      }
+    }
+  ],
+  "input": "minecraft:zombified_piglin",
+  "result": "minecraft:piglin",
+  "time": 180
+}

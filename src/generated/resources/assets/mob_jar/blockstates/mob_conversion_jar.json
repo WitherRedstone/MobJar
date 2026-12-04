@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "mob_jar:block/mob_conversion_jar"
+    },
+    "waterlogged=true": {
+      "model": "mob_jar:block/mob_conversion_jar"
+    }
+  }
+}

@@ -24,10 +24,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.@NotNull Provider provider) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(MJBlocks.MOB_JAR.get())
-                .add(MJBlocks.MOB_GROWTH_JAR.get());
+                .add(MJBlocks.MOB_GROWTH_JAR.get())
+                .add(MJBlocks.MOB_CONVERSION_JAR.get());
         tag(Tags.Blocks.NEEDS_WOOD_TOOL)
                 .add(MJBlocks.MOB_JAR.get())
-                .add(MJBlocks.MOB_GROWTH_JAR.get());
+                .add(MJBlocks.MOB_GROWTH_JAR.get())
+                .add(MJBlocks.MOB_CONVERSION_JAR.get());
 
         tag(MJBlockTags.SNOW_GOLEM_ATTACK_TARGET)
                 .addTag(BlockTags.ICE)

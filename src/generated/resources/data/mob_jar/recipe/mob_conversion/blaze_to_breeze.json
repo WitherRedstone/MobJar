@@ -1,0 +1,14 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:magma_cream"
+      }
+    }
+  ],
+  "input": "minecraft:blaze",
+  "result": "minecraft:breeze",
+  "time": 180
+}

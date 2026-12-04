@@ -1,9 +1,11 @@
 package com.chinaex123.mob_jar.client.render;
 
 import com.chinaex123.mob_jar.config.MJClientConfig;
+import com.chinaex123.mob_jar.data.mob_data.MobConversionData;
 import com.chinaex123.mob_jar.data.mob_data.MobData;
 import com.chinaex123.mob_jar.data.mob_data.StoredMob;
 import com.chinaex123.mob_jar.init.MJBlocks;
+import com.chinaex123.mob_jar.item.MobConversionJarItem;
 import com.chinaex123.mob_jar.item.MobJarItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.Util;
@@ -49,6 +51,11 @@ public class MobJarItemRenderer extends BlockEntityWithoutLevelRenderer {
                         : 0.0F;
                 MobJarRenderHelper.renderMob(entity, pose, buffer, light, angle);
             }
+        }
+        Level level = Minecraft.getInstance().level;
+        if (level != null && stack.getItem() instanceof MobConversionJarItem) {
+            MobJarRenderHelper.renderOrbitItems(MobConversionData.inputs(mob, level.registryAccess()),
+                    pose, buffer, light, overlay, level, Util.getMillis());
         }
         MobJarRenderHelper.renderFluid(MobJarItem.getFluid(stack), pose, buffer, light);
         BlockState shellState = stack.getItem() instanceof BlockItem blockItem

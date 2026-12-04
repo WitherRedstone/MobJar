@@ -12,6 +12,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
 import org.slf4j.Logger;
 
@@ -21,12 +22,14 @@ public class MobJar {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MobJar(IEventBus modEventBus, ModContainer modContainer) {
+        NeoForgeMod.enableMilkFluid();
         modContainer.registerConfig(ModConfig.Type.CLIENT, MJClientConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.SERVER, MJServerConfig.SPEC);
         MJBlocks.register(modEventBus);
         MJItems.register(modEventBus);
         MJBlockEntities.register(modEventBus);
         MJDataComponents.register(modEventBus);
+        MJRecipes.register(modEventBus);
         MJEntities.register(modEventBus);
         MJCreativeModeTabs.register(modEventBus);
 
@@ -39,7 +42,7 @@ public class MobJar {
         event.registerItem(Capabilities.FluidHandler.ITEM,
                 (stack, context) -> new FluidHandlerItemStack(MJDataComponents.FLUID,
                         stack, MobJarBlockEntity.FLUID_CAPACITY),
-                MJItems.MOB_JAR.get(), MJItems.MOB_GROWTH_JAR.get());
+                MJItems.MOB_JAR.get(), MJItems.MOB_GROWTH_JAR.get(), MJItems.MOB_CONVERSION_JAR.get());
     }
 
     public static ResourceLocation id(String name) {

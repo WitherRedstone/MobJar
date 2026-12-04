@@ -24,6 +24,7 @@ public interface MJCreativeModeTabs {
     private static void addItems(CreativeModeTab.Output output) {
         output.accept(MJItems.MOB_JAR.get());
         output.accept(MJItems.MOB_GROWTH_JAR.get());
+        output.accept(MJItems.MOB_CONVERSION_JAR.get());
     }
 
     static void register(IEventBus bus) {

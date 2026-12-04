@@ -48,5 +48,11 @@ public final class MJClient {
                 return MobJarItemRenderer.instance();
             }
         }, MJItems.MOB_GROWTH_JAR.get());
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public @NotNull BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return MobJarItemRenderer.instance();
+            }
+        }, MJItems.MOB_CONVERSION_JAR.get());
     }
 }

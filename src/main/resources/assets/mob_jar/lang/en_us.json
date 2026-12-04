@@ -7,9 +7,13 @@
   "item.mob_jar.mob_growth_jar": "Mob Growth Jar",
   "item.mob_jar.mob_growth_jar.filled": "Mob Growth Jar (%s)",
   "item.mob_jar.mob_growth_jar.filled.variant": "Mob Growth Jar (%s, %s)",
+  "item.mob_jar.mob_conversion_jar": "Mob Conversion Jar",
+  "item.mob_jar.mob_conversion_jar.filled": "Mob Conversion Jar (%s)",
+  "item.mob_jar.mob_conversion_jar.filled.variant": "Mob Conversion Jar (%s, %s)",
 
   "block.mob_jar.mob_growth_jar": "Mob Growth Jar",
   "block.mob_jar.mob_jar": "Mob Jar",
+  "block.mob_jar.mob_conversion_jar": "Mob Conversion Jar",
 
   "entity.mob_jar.thrown_creeper_jar": "Thrown Jar",
 
@@ -23,6 +27,9 @@
   "tooltip.mob_jar.growth.usage.empty": "Sneak-right-click a block to place the empty growth jar",
   "tooltip.mob_jar.growth.usage": "Sneak + right-click a block to place the jar; right-click to release the mob",
   "tooltip.mob_jar.growth_time": "Grows up in: %s",
+  "tooltip.mob_jar.conversion.empty": "Right-click a mob with a conversion recipe to capture it",
+  "tooltip.mob_jar.conversion.usage.empty": "Sneak-right-click a block to place the empty jar",
+  "tooltip.mob_jar.conversion.usage": "Right-click materials to insert them; sneak-place, normal release",
   "tooltip.mob_jar.jade.mob": "Mob: %s",
   "tooltip.mob_jar.jade.variant": "Variant: %s",
   "tooltip.mob_jar.jade.baby": "Baby",
@@ -52,6 +59,9 @@
   "tooltip.mob_jar.jade.blaze_time": "Boost time: %s",
   "tooltip.mob_jar.jade.piglin_barter": "Barter in: %s",
   "tooltip.mob_jar.jade.zombie_cure": "Cure: %s",
+  "tooltip.mob_jar.jade.conversion_mode": "Mode: Mob conversion",
+  "tooltip.mob_jar.jade.conversion_progress": "Conversion: %s / %s",
+  "tooltip.mob_jar.jade.conversion_result": "Result: %s",
 
   "message.mob_jar.no_space": "There is no room to release this mob",
   "message.mob_jar.release_failed": "This mob could not be restored",
@@ -249,9 +259,15 @@
   "message.mob_jar.frog_range_expanded": "Frog feeding range: %sx%sx%s",
   "message.mob_jar.zombie_cure_started": "Curing started.",
   "message.mob_jar.blaze_fuel_max": "Blaze acceleration time is full.",
+  "message.mob_jar.conversion_no_recipe": "This mob has no conversion recipe",
+  "message.mob_jar.conversion_complete": "Conversion complete",
 
   "jei.mob_jar.mob_jar": "Capture and store: hold an empty jar and right-click a living mob. Its full data, custom name, variant and baby state are stored, and the entity is removed.\nPlace or release: sneak + right-click a block to place the filled jar; normal right-click releases the mob. An empty jar places only while sneaking.\nFluid: jars store up to 1000 mB and expose block/item fluid capabilities. Buckets and pipes can fill or drain them. Aquatic mobs (#mob_jar:aquatic_entity) can only be captured while the jar contains water.\nRedstone and Jade: a comparator reads the stored mob's max health; Jade shows mob, variant, baby state, cooldowns and active ranges.\nMob abilities: many captured mobs add right-click or passive abilities, such as allay collection, bee pollination, cat/wolf scaring creepers/skeletons, parrot detection, pufferfish poison, snow golem snowballs, axolotl water aura, and armadillo/sheep/squid/turtle/sniffer drops. See Jade and the tooltips for details.",
   "jei.mob_jar.mob_growth_jar": "Growth jar: captures baby mobs only, optionally restricted to friendly mobs. Its growth timer is paused while the jar is in an inventory and only counts down when placed in the world; after the configured time the baby grows up. It supports the same placement, release, fluid, comparator and Jade rules as the normal mob jar.",
+  "jei.mob_jar.mob_conversion_jar": "Mob Conversion Jar: only captures mobs that have a conversion recipe. Insert the required items and fluid; the mob converts when the timer finishes. The conversion materials orbit the captured mob.",
+  "jei.mob_jar.conversion.category": "Mob Conversion",
+  "jei.mob_jar.conversion.time": "Time: %ss",
+  "jei.mob_jar.conversion.experience": "Experience: %s",
   "jei.mob_jar.info.header": "Mob jar — %s",
   "jei.mob_jar.info.growth_header": "Growth jar — %s",
   "jei.mob_jar.info.aquatic": "Aquatic mob: capture requires water in the jar.",
@@ -289,7 +305,7 @@
   "jei.mob_jar.info.frog": "Frog jar: eats small magma cubes for froglight or small slimes for slime balls and puts the result into a nearby container. Feed #mob_jar:cdr_frog to expand the range up to 9x9x9.",
   "jei.mob_jar.info.slime": "Slime jar: empty-hand right-click gives a slime ball with a five-minute cooldown.",
   "jei.mob_jar.info.piglin": "Piglin jar: right-click with any gold item to barter. Loot appears after the vanilla barter delay and is placed into the container in the configured direction (default: up).",
-  "jei.mob_jar.info.zombie_villager": "Zombie villager jar: insert a golden apple and any weakness potion to start curing. After the configured time it becomes an unemployed villager.",
+  "jei.mob_jar.info.zombie_villager": "Zombie villager has no special ability in the normal jar; use a Mob Conversion Jar with a golden apple and a healing potion to cure it.",
   "jei.mob_jar.info.blaze": "Blaze jar: place it below a lit furnace to double smelting speed while it has stored combustible time. Feed it combustible items to add burn time, up to the configured maximum. Jade shows the remaining time."
 
 }

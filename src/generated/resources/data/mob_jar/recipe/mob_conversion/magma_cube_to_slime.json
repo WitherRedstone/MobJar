@@ -1,0 +1,11 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "fluid": {
+    "amount": 250,
+    "fluid": "minecraft:milk"
+  },
+  "input": "minecraft:magma_cube",
+  "result": "minecraft:slime",
+  "time": 180
+}

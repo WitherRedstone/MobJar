@@ -165,7 +165,7 @@ public class MobJarBlockEntity extends BlockEntity {
 
         MobJarContext context = new MobJarContext(this.level, this.worldPosition, this, this.storedMob);
         if (this.clientEntity != null && this.clientMob == this.storedMob) {
-            MobJarBehaviors.get(this.storedMob).applyDisplayState(context, this.clientEntity);
+            MobJarBehaviors.get(context).applyDisplayState(context, this.clientEntity);
             return this.clientEntity;
         }
 
@@ -173,7 +173,7 @@ public class MobJarBlockEntity extends BlockEntity {
         this.clientMob = this.storedMob;
         if (this.clientEntity != null) {
             MobData.prepareDisplayEntity(this.clientEntity);
-            MobJarBehaviors.get(this.storedMob).applyDisplayState(context, this.clientEntity);
+            MobJarBehaviors.get(context).applyDisplayState(context, this.clientEntity);
         }
         return this.clientEntity;
     }
@@ -183,7 +183,7 @@ public class MobJarBlockEntity extends BlockEntity {
             return ItemStack.EMPTY;
         }
         MobJarContext context = new MobJarContext(this.level, this.worldPosition, this, this.storedMob);
-        return MobJarBehaviors.get(this.storedMob).getDisplayItem(context);
+        return MobJarBehaviors.get(context).getDisplayItem(context);
     }
 
     public List<ItemStack> getOrbitItems() {
@@ -191,7 +191,7 @@ public class MobJarBlockEntity extends BlockEntity {
             return List.of();
         }
         MobJarContext context = new MobJarContext(this.level, this.worldPosition, this, this.storedMob);
-        return MobJarBehaviors.get(this.storedMob).getOrbitItems(context);
+        return MobJarBehaviors.get(context).getOrbitItems(context);
     }
 
     public List<Component> getBehaviorJadeLines() {
@@ -199,7 +199,7 @@ public class MobJarBlockEntity extends BlockEntity {
             return List.of();
         }
         MobJarContext context = new MobJarContext(this.level, this.worldPosition, this, this.storedMob);
-        return MobJarBehaviors.get(this.storedMob).getJadeLines(context);
+        return MobJarBehaviors.get(context).getJadeLines(context);
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, MobJarBlockEntity jar) {
@@ -217,7 +217,7 @@ public class MobJarBlockEntity extends BlockEntity {
             if (!timed.equals(mob)) {
                 if (timed.isEmpty()) {
                     MobJarContext escapeContext = new MobJarContext(level, pos, jar, mob);
-                    MobJarBehaviors.get(mob).onEscape(escapeContext);
+                    MobJarBehaviors.get(escapeContext).onEscape(escapeContext);
                     jar.setStoredMob(StoredMob.EMPTY);
                     return;
                 }
@@ -227,7 +227,7 @@ public class MobJarBlockEntity extends BlockEntity {
         }
 
         MobJarContext context = new MobJarContext(level, pos, jar, mob);
-        MobJarBehaviors.get(mob).serverTick(context);
+        MobJarBehaviors.get(context).serverTick(context);
     }
 
     @Override

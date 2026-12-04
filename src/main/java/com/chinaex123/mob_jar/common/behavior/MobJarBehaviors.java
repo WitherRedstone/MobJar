@@ -1,5 +1,6 @@
 package com.chinaex123.mob_jar.common.behavior;
 
+import com.chinaex123.mob_jar.block.MobConversionJarBlock;
 import com.chinaex123.mob_jar.common.behavior.mob.*;
 import com.chinaex123.mob_jar.data.mob_data.MobData;
 import com.chinaex123.mob_jar.data.mob_data.StoredMob;
@@ -12,6 +13,7 @@ public final class MobJarBehaviors {
     private static final Map<String, MobJarBehavior> BEHAVIORS = new LinkedHashMap<>();
     private static final MobJarBehavior DEFAULT = new MobJarBehavior() {
     };
+    private static final MobJarBehavior CONVERSION = new MobConversionJarBehavior();
 
     static {
         register(MobData.ALLAY_ID, new AllayJarBehavior());
@@ -44,7 +46,6 @@ public final class MobJarBehaviors {
         register(MobData.GOAT_ID, new GoatJarBehavior());
         register(MobData.FROG_ID, new FrogJarBehavior());
         register(MobData.PIGLIN_ID, new PiglinJarBehavior());
-        register(MobData.ZOMBIE_VILLAGER_ID, new ZombieVillagerJarBehavior());
         register(MobData.BLAZE_ID, new BlazeJarBehavior());
     }
 
@@ -66,6 +67,16 @@ public final class MobJarBehaviors {
             return DEFAULT;
         }
         return BEHAVIORS.getOrDefault(mob.entityId(), DEFAULT);
+    }
+
+    public static MobJarBehavior get(MobJarContext context) {
+        if (context == null || context.jar() == null || context.mob().isEmpty()) {
+            return DEFAULT;
+        }
+        if (context.jar().getBlockState().getBlock() instanceof MobConversionJarBlock) {
+            return CONVERSION;
+        }
+        return get(context.mob());
     }
 }
 

@@ -1,0 +1,15 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "count": 8,
+      "ingredient": {
+        "item": "minecraft:sand"
+      }
+    }
+  ],
+  "input": "minecraft:zombie",
+  "result": "minecraft:husk",
+  "time": 180
+}

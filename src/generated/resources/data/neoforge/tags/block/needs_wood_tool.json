@@ -1,6 +1,7 @@
 {
   "values": [
     "mob_jar:mob_jar",
-    "mob_jar:mob_growth_jar"
+    "mob_jar:mob_growth_jar",
+    "mob_jar:mob_conversion_jar"
   ]
 }

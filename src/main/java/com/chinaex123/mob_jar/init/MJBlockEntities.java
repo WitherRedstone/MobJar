@@ -13,7 +13,8 @@ public interface MJBlockEntities {
 
     /*9* 生物罐实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<MobJarBlockEntity>> MOB_JAR = BLOCKS.register("mob_jar",
-            () -> BlockEntityType.Builder.of(MobJarBlockEntity::new, MJBlocks.MOB_JAR.get(), MJBlocks.MOB_GROWTH_JAR.get()).build(null));
+            () -> BlockEntityType.Builder.of(MobJarBlockEntity::new, MJBlocks.MOB_JAR.get(),
+                    MJBlocks.MOB_GROWTH_JAR.get(), MJBlocks.MOB_CONVERSION_JAR.get()).build(null));
 
     static void register(IEventBus eventBus){
         BLOCKS.register(eventBus);

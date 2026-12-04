@@ -2,6 +2,7 @@ package com.chinaex123.mob_jar.data.mob_data;
 
 import com.chinaex123.mob_jar.config.MJServerConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -906,6 +907,51 @@ public final class MobData {
 
         return new StoredMob(data, VILLAGER_ID, mob.customName(), MobVariant.EMPTY,
                 20.0F, mob.baby());
+    }
+
+    public static StoredMob convertTo(StoredMob mob, EntityType<?> resultType, Level level) {
+        return convertTo(mob, resultType, level, null, null, null);
+    }
+
+    public static StoredMob convertTo(StoredMob mob, EntityType<?> resultType, Level level,
+            CompoundTag outputData, Component outputName, MobVariant outputVariant) {
+        if (mob == null || mob.isEmpty() || resultType == null) {
+            return mob;
+        }
+        String resultId = BuiltInRegistries.ENTITY_TYPE.getKey(resultType).toString();
+        StoredMob base = VILLAGER_ID.equals(resultId) && isZombieVillager(mob)
+                ? curedVillager(mob)
+                : mob;
+
+        CompoundTag data = base.entityData().copy();
+        data.putString("id", resultId);
+        data.remove("ConversionTime");
+        data.remove("ConversionPlayer");
+        data.remove("Offers");
+        data.remove("Xp");
+        data.remove("CanBreakDoors");
+        data.remove("DrownedConversionTime");
+        data.remove("InWaterTime");
+        if (outputData != null) {
+            data.merge(outputData.copy());
+            data.putString("id", resultId);
+        }
+        if (outputName != null) {
+            data.putString("CustomName", Component.Serializer.toJson(outputName, level.registryAccess()));
+        }
+        if (outputVariant != null) {
+            MobVariants.applyToTag(outputVariant, data);
+        }
+
+        float maxHealth = 20.0F;
+        Entity entity = resultType.create(level);
+        if (entity instanceof LivingEntity living) {
+            maxHealth = living.getMaxHealth();
+        }
+        boolean baby = data.contains("Age") ? data.getInt("Age") < 0 : base.baby();
+        Component name = outputName != null ? outputName : base.customName();
+        MobVariant variant = outputVariant != null ? outputVariant : base.variant();
+        return new StoredMob(data, resultId, name, variant, maxHealth, baby);
     }
 
     public static boolean isBlaze(StoredMob mob) {

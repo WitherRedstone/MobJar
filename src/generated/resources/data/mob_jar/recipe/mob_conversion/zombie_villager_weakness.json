@@ -1,0 +1,20 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:golden_apple"
+      }
+    },
+    {
+      "effect": "minecraft:weakness",
+      "ingredient": {
+        "item": "minecraft:potion"
+      }
+    }
+  ],
+  "input": "minecraft:zombie_villager",
+  "result": "minecraft:villager",
+  "time": 180
+}

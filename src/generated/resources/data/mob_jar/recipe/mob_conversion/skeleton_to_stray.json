@@ -1,0 +1,14 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:snowball"
+      }
+    }
+  ],
+  "input": "minecraft:skeleton",
+  "result": "minecraft:stray",
+  "time": 180
+}

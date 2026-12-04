@@ -207,6 +207,61 @@ public final class MobVariants {
         return new MobVariant(entityType, kind, value);
     }
 
+    public static void applyToTag(MobVariant variant, CompoundTag data) {
+        if (variant == null || variant.isEmpty()) {
+            return;
+        }
+        String path = variant.entityPath();
+        String value = variant.value();
+        switch (variant.kind()) {
+            case DYE -> {
+                for (DyeColor color : DyeColor.values()) {
+                    if (color.getSerializedName().equals(value) || color.getName().equals(value)) {
+                        data.putByte("Color", (byte) color.getId());
+                        return;
+                    }
+                }
+            }
+            case PROFESSION -> {
+                CompoundTag villagerData = data.contains("VillagerData", 10)
+                        ? data.getCompound("VillagerData").copy()
+                        : new CompoundTag();
+                villagerData.putString("profession", value);
+                villagerData.putInt("level", 1);
+                if (!villagerData.contains("type")) {
+                    villagerData.putString("type", "minecraft:plains");
+                }
+                data.put("VillagerData", villagerData);
+            }
+            case REGISTRY -> data.putString(switch (path) {
+                case "tropical_fish" -> "Variant";
+                default -> "variant";
+            }, value);
+            case NUMBER -> data.putInt(switch (path) {
+                case "rabbit" -> "RabbitType";
+                default -> "Variant";
+            }, parseNumber(value));
+            case ENUM, TEXT -> {
+                if ("creeper".equals(path) && "charged".equals(value)) {
+                    data.putBoolean("powered", true);
+                    return;
+                }
+                data.putString(switch (path) {
+                    case "fox", "mooshroom" -> "Type";
+                    default -> "variant";
+                }, value);
+            }
+        }
+    }
+
+    private static int parseNumber(String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException ignored) {
+            return 0;
+        }
+    }
+
     public static String pretty(String variantKey) {
         if (variantKey == null || variantKey.isBlank()) {
             return "";

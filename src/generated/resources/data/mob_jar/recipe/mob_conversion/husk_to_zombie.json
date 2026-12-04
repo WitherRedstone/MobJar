@@ -1,0 +1,15 @@
+{
+  "type": "mob_jar:mob_conversion",
+  "consume": true,
+  "ingredients": [
+    {
+      "effect": "minecraft:instant_damage",
+      "ingredient": {
+        "item": "minecraft:potion"
+      }
+    }
+  ],
+  "input": "minecraft:husk",
+  "result": "minecraft:zombie",
+  "time": 180
+}
