@@ -13,8 +13,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public interface MJCreativeModeTabs {
     DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MobJar.MODID);
 
-    DeferredHolder<CreativeModeTab, CreativeModeTab> FLORA_TAB =
-            CREATIVE_MODE_TABS.register("flora", () -> CreativeModeTab.builder()
+    DeferredHolder<CreativeModeTab, CreativeModeTab> MOB_JAR_TAB =
+            CREATIVE_MODE_TABS.register("mob_jar", () -> CreativeModeTab.builder()
                     .icon(() -> new ItemStack(MJItems.MOB_JAR.get()))
                     .title(Component.translatable("itemGroup." + MobJar.MODID))
                     .withTabsBefore(ResourceLocation.fromNamespaceAndPath("kaleidoscope_cookery", "cookery_main"))
